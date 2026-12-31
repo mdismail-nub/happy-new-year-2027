@@ -44,8 +44,8 @@ export function LetterBook({ pages, recipientName, onReplay }: LetterBookProps) 
     const ctx = gsap.context(() => {
       gsap.fromTo(
         bookWrapRef.current,
-        { opacity: 0, y: 20, scale: 0.97 },
-        { opacity: 1, y: 0, scale: 1, duration: 0.8, ease: 'power3.out' }
+        { opacity: 0, y: 26, scale: 0.95, rotateX: 5 },
+        { opacity: 1, y: 0, scale: 1, rotateX: 0, duration: 0.88, ease: 'power3.out' }
       );
     }, bookWrapRef);
 
@@ -88,10 +88,13 @@ export function LetterBook({ pages, recipientName, onReplay }: LetterBookProps) 
 
     const ctx = gsap.context(() => {
       if (isNext) {
-        // Turn current page from 0deg -> -168deg around left spine
+        // Turn current page from 0deg -> -168deg around left spine with natural paper flex
         gsap.set(leaf, {
           transformOrigin: 'left center',
           rotateY: 0,
+          rotateX: 0,
+          skewY: 0,
+          scaleX: 1,
           opacity: 1,
         });
         if (shadow) gsap.set(shadow, { opacity: 0 });
@@ -104,27 +107,43 @@ export function LetterBook({ pages, recipientName, onReplay }: LetterBookProps) 
         });
 
         tl.to(leaf, {
-          rotateY: -165,
-          skewY: -1.5,
-          duration: 0.82,
-          ease: 'power2.inOut',
+          rotateY: -88,
+          rotateX: 1.8,
+          skewY: -2.4,
+          scaleX: 0.96,
+          duration: 0.42,
+          ease: 'power2.in',
         })
-          .to(
-            leaf,
+          .to(leaf, {
+            rotateY: -168,
+            rotateX: 0,
+            skewY: -1.4,
+            scaleX: 1,
+            opacity: 0,
+            duration: 0.44,
+            ease: 'power2.out',
+          });
+
+        if (bookWrapRef.current) {
+          tl.to(
+            bookWrapRef.current,
             {
-              opacity: 0,
-              duration: 0.25,
-              ease: 'power1.in',
+              scale: 1.012,
+              duration: 0.42,
+              yoyo: true,
+              repeat: 1,
+              ease: 'sine.inOut',
             },
-            '-=0.28'
+            0
           );
+        }
 
         if (shadow) {
           tl.to(
             shadow,
             {
-              opacity: 0.45,
-              duration: 0.4,
+              opacity: 0.52,
+              duration: 0.42,
               yoyo: true,
               repeat: 1,
               ease: 'sine.inOut',
@@ -133,14 +152,16 @@ export function LetterBook({ pages, recipientName, onReplay }: LetterBookProps) 
           );
         }
       } else {
-        // Reverse page-turn: bring previous page back from -165deg -> 0deg
+        // Reverse page-turn: bring previous page back from -168deg -> 0deg with paper flex
         gsap.set(leaf, {
           transformOrigin: 'left center',
-          rotateY: -165,
-          skewY: -1.5,
+          rotateY: -168,
+          rotateX: 0,
+          skewY: -1.4,
+          scaleX: 1,
           opacity: 0.15,
         });
-        if (shadow) gsap.set(shadow, { opacity: 0.4 });
+        if (shadow) gsap.set(shadow, { opacity: 0.45 });
 
         const tl = gsap.timeline({
           onComplete: () => {
@@ -150,19 +171,43 @@ export function LetterBook({ pages, recipientName, onReplay }: LetterBookProps) 
         });
 
         tl.to(leaf, {
+          rotateY: -82,
+          rotateX: 1.8,
+          skewY: -2.2,
+          scaleX: 0.96,
+          opacity: 0.85,
+          duration: 0.42,
+          ease: 'power2.in',
+        }).to(leaf, {
           rotateY: 0,
+          rotateX: 0,
           skewY: 0,
+          scaleX: 1,
           opacity: 1,
-          duration: 0.82,
-          ease: 'power2.inOut',
+          duration: 0.44,
+          ease: 'power2.out',
         });
+
+        if (bookWrapRef.current) {
+          tl.to(
+            bookWrapRef.current,
+            {
+              scale: 1.012,
+              duration: 0.42,
+              yoyo: true,
+              repeat: 1,
+              ease: 'sine.inOut',
+            },
+            0
+          );
+        }
 
         if (shadow) {
           tl.to(
             shadow,
             {
               opacity: 0,
-              duration: 0.75,
+              duration: 0.82,
               ease: 'power2.out',
             },
             0

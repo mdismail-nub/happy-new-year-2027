@@ -34,8 +34,8 @@ export function EnvelopeScene({ recipientName, onComplete }: EnvelopeSceneProps)
 
       tl.fromTo(
         '.envelope-stage',
-        { opacity: 0, y: 26, scale: 0.94 },
-        { opacity: 1, y: 0, scale: 1, duration: 0.85, ease: 'power3.out' }
+        { opacity: 0, y: 32, scale: 0.92, rotateX: 8 },
+        { opacity: 1, y: 0, scale: 1, rotateX: 0, duration: 0.9, ease: 'power3.out' }
       )
         .fromTo(
           '.envelope-caption',
@@ -43,32 +43,41 @@ export function EnvelopeScene({ recipientName, onComplete }: EnvelopeSceneProps)
           { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' },
           '-=0.45'
         )
-        // Brief pause on sealed envelope
-        .to({}, { duration: 0.45 })
-        // Wax seal gently pulses & lifts away
+        // Gentle anticipation & tactile wax-seal press before unsealing
+        .to('.envelope-stage', {
+          y: -4,
+          duration: 0.42,
+          ease: 'sine.inOut',
+        })
         .to('.wax-seal', {
-          scale: 1.15,
+          scale: 0.9,
+          duration: 0.14,
+          ease: 'power2.out',
+        })
+        .to('.wax-seal', {
+          scale: 1.28,
           opacity: 0,
-          y: -8,
-          duration: 0.45,
+          y: -12,
+          duration: 0.42,
           ease: 'power2.in',
         })
         // Top flap rotates open in 3D
         .to(
           '.envelope-flap',
           {
-            rotateX: 172,
-            duration: 0.85,
+            rotateX: 174,
+            duration: 0.88,
             ease: 'power2.inOut',
           },
-          '-=0.15'
+          '-=0.18'
         )
         // Ensure flap sits behind the emerging letter once opened
         .set('.envelope-flap', { zIndex: 1 })
-        // Letter emerges smoothly from inside the envelope
+        // Letter emerges smoothly with subtle organic lift
         .to('.emerging-letter', {
-          y: -125,
-          scale: 1.03,
+          y: -132,
+          scale: 1.045,
+          rotateZ: -0.6,
           duration: 0.95,
           ease: 'power3.out',
         })
@@ -77,7 +86,8 @@ export function EnvelopeScene({ recipientName, onComplete }: EnvelopeSceneProps)
           containerRef.current,
           {
             opacity: 0,
-            scale: 1.02,
+            y: -12,
+            scale: 1.03,
             duration: 0.55,
             ease: 'power2.inOut',
           },

@@ -190,7 +190,20 @@ export function IntroScene({ onOpenLetter, onYearTransformed }: IntroSceneProps)
         .fromTo(
           '.intro-cta',
           { opacity: 0, y: 14 },
-          { opacity: 1, y: 0, duration: 0.75 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.75,
+            onComplete: () => {
+              gsap.to('.intro-year', {
+                y: -4,
+                duration: 3.4,
+                repeat: -1,
+                yoyo: true,
+                ease: 'sine.inOut',
+              });
+            },
+          },
           '-=0.45'
         );
     }, rootRef);
@@ -205,13 +218,34 @@ export function IntroScene({ onOpenLetter, onYearTransformed }: IntroSceneProps)
       return;
     }
 
-    gsap.to(rootRef.current, {
-      opacity: 0,
-      scale: 0.985,
-      duration: 0.65,
-      ease: 'power2.inOut',
-      onComplete: onOpenLetter,
-    });
+    const tl = gsap.timeline({ onComplete: onOpenLetter });
+    tl.to(
+      [
+        '.intro-eyebrow',
+        '.intro-script',
+        '.intro-year',
+        '.intro-year-rule',
+        '.intro-reveal-badge',
+        '.intro-subtitle',
+        '.intro-cta',
+      ],
+      {
+        opacity: 0,
+        y: -18,
+        scale: 0.98,
+        duration: 0.48,
+        stagger: 0.04,
+        ease: 'power2.in',
+      }
+    ).to(
+      rootRef.current,
+      {
+        opacity: 0,
+        duration: 0.25,
+        ease: 'power1.out',
+      },
+      '-=0.18'
+    );
   };
 
   return (
