@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+:root {
+  --ink-sepia: #2b1f1a;
+  --ink-soft: #4a3830;
+  --accent-red: #d92b2b;
+  --wax-red: #9b2226;
+}
+
+html,
+body,
+#root {
+  min-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.font-script {
+  font-family: 'Great Vibes', cursive;
+}
+
+.font-handwriting {
+  font-family: 'Caveat', cursive;
+}
+
+.font-serif-editorial {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+/* 3D Book Perspective & Page Turn Helpers */
+.book-perspective {
+  perspective: 1800px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+/* Parchment Page Container: preserves exact 736:1041 ratio */
+.parchment-page {
+  aspect-ratio: 736 / 1041;
+  background-image: url('/assets/vintage-parchment.jpg');
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  background-position: center;
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.65),
+    0 6px 18px rgba(0, 0, 0, 0.4),
+    inset 0 0 24px rgba(82, 58, 35, 0.14);
+}
