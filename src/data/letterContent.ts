@@ -1,23 +1,22 @@
 import type { LetterPayload } from '../types/letter';
 
-export const LETTER_STORAGE_KEY = 'hny2027_letter_content_v1';
+export const LETTER_STORAGE_KEY = 'hny2027_letter_content_v2';
 
 export type EditableLetterContent = Omit<LetterPayload, 'recipientName'>;
 
 export const DEFAULT_LETTER_CONTENT: EditableLetterContent = {
   eyebrowHeading: 'A LETTER FOR YOU',
-  salutation: 'Dear You,',
+  salutation: 'Dear Maria,',
   openingParagraphs: [
     'Before another chapter begins, I wanted to leave you a little something...',
-    'Not a grand promise, nor a perfect collection of words. Just a little reminder that you deserve beautiful days, genuine smiles, and moments that make your heart feel at home.',
+    'You are amazing and such a kind soul. I am truly happy and lucky to have met someone like you—and I just wanted to remind you how deeply appreciated you are.',
   ],
   openingClosingCue: "Turn the page, there's more...",
   paragraphs: [
-    'Look at how far you have come. Every small step, every quiet act of resilience, and every late night brought you here—brick by brick, dream by dream.',
-    'In 2027, I wish you unhurried mornings filled with peace, bold beginnings that excite your spirit, and the courage to chase the dreams you keep close to your heart.',
-    'May your work feel meaningful, your efforts bear generous fruit, and your days be brightened by laughter, kindness, and unforgettable memories with the people who matter most.',
-    'Even when the road ahead feels uncertain, remember how much strength you already carry. You do not have to rush—every chapter unfolds in its own good time.',
-    'Here is to fresh starts, gentle grace, and a year that surprises you with quiet joy and lasting fulfillment.',
+    'Meeting you has been one of the brightest parts of my year. Your warmth, gentleness, and the quiet kindness you carry make every moment around you feel lighter and more meaningful.',
+    'In 2027, I wish you unhurried mornings filled with peace, genuine smiles that stay with you all day, and every happiness your heart has been hoping for.',
+    'May your dreams unfold effortlessly, may your kindness return to you tenfold, and may this new year bring you unforgettable memories and people who cherish you just as you are.',
+    'Never forget how rare and wonderful your spirit is. Here is to fresh starts, gentle grace, and a 2027 that treats you as wonderfully as you deserve.',
   ],
   closingQuote: 'May your 2027 be a beautiful story worth remembering.',
   signatureLabel: 'With warmth & gratitude,',
